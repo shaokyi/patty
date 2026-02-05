@@ -1,0 +1,197 @@
+:root {
+  --bg-dark: #0e1b2a;
+  --bg-mid: #1c3250;
+  --accent: #ff3d00;
+  --accent-two: #ffd23f;
+  --text: #f8f3d4;
+  --panel: #102239;
+  --border: #67d2ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  font-family: "Courier New", Courier, monospace;
+  background-color: #12060a;
+  background-image:
+    linear-gradient(180deg, #2a1422 0%, #17090f 48%, #0b0508 100%);
+  color: var(--text);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Main flame mass rising to around half screen height */
+body::before {
+  bottom: 0;
+  height: 58vh;
+  background:
+    radial-gradient(44vw 42vh at 4% 100%, rgba(255, 95, 0, 0.97), transparent 65%),
+    radial-gradient(36vw 50vh at 20% 100%, rgba(255, 185, 45, 0.94), transparent 60%),
+    radial-gradient(34vw 44vh at 36% 100%, rgba(255, 64, 0, 0.95), transparent 61%),
+    radial-gradient(40vw 54vh at 50% 100%, rgba(255, 170, 33, 0.93), transparent 62%),
+    radial-gradient(34vw 46vh at 66% 100%, rgba(255, 72, 0, 0.95), transparent 61%),
+    radial-gradient(38vw 50vh at 82% 100%, rgba(255, 165, 22, 0.92), transparent 60%),
+    radial-gradient(32vw 42vh at 96% 100%, rgba(255, 70, 0, 0.96), transparent 64%);
+}
+
+/* Yellow-hot inner tongues for hotwheels-style flame highlights */
+body::after {
+  bottom: 0;
+  height: 52vh;
+  background:
+    radial-gradient(16vw 28vh at 10% 100%, rgba(255, 245, 150, 0.95), transparent 68%),
+    radial-gradient(12vw 26vh at 27% 100%, rgba(255, 231, 109, 0.9), transparent 66%),
+    radial-gradient(14vw 30vh at 44% 100%, rgba(255, 244, 148, 0.92), transparent 67%),
+    radial-gradient(13vw 24vh at 58% 100%, rgba(255, 230, 95, 0.9), transparent 66%),
+    radial-gradient(15vw 29vh at 74% 100%, rgba(255, 241, 138, 0.92), transparent 68%),
+    radial-gradient(12vw 25vh at 90% 100%, rgba(255, 228, 92, 0.9), transparent 66%);
+  mix-blend-mode: screen;
+}
+
+.app-shell {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.title-wrap {
+  text-align: center;
+}
+
+.title-wrap h1 {
+  margin: 0;
+  font-size: clamp(28px, 6vw, 56px);
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px rgba(255, 61, 0, 0.6);
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #a7e1ff;
+  font-size: 14px;
+}
+
+.menu,
+.overlay,
+.hud {
+  width: min(960px, 100%);
+  background: rgba(16, 34, 57, 0.93);
+  border: 3px solid var(--border);
+  padding: 12px;
+  box-shadow: inset 0 0 0 3px rgba(255, 210, 63, 0.2);
+}
+
+.menu {
+  display: none;
+}
+
+.menu.active {
+  display: block;
+}
+
+.menu-copy,
+.controls {
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.character-card {
+  border: 2px solid #3d80a8;
+  background: #122a46;
+  padding: 8px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.character-card.selected {
+  border-color: var(--accent-two);
+  background: #1b3e63;
+}
+
+.character-preview {
+  width: 100%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  background: repeating-linear-gradient(
+    45deg,
+    #223f57,
+    #223f57 8px,
+    #163047 8px,
+    #163047 16px
+  );
+  border: 2px solid #5da4d0;
+}
+
+.character-name {
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+.start-btn {
+  display: inline-block;
+  border: 2px solid var(--accent-two);
+  background: #3e1f00;
+  color: var(--text);
+  padding: 10px 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#game {
+  width: min(960px, 100%);
+  height: auto;
+  border: 4px solid #a7e1ff;
+  background: #060d16;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  font-size: 14px;
+}
+
+.hidden {
+  display: none;
+}
+
+.overlay {
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .hud {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .controls,
+  .menu-copy {
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patty Team</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="title-wrap">
+      <h1>PATTY TEAM</h1>
+      <p class="subtitle">AI Land Burger Run</p>
+    </header>
+
+    <section id="menu" class="menu active" aria-label="Character Selection">
+      <p class="menu-copy">Pick your runner and grab burgers while dodging flaming trash cans.</p>
+      <div id="character-grid" class="character-grid"></div>
+      <button id="start-btn" type="button" class="start-btn">Start Shift</button>
+      <p class="controls">Move: WASD / Arrow Keys · Sprint: Shift · Fullscreen: F</p>
+    </section>
+
+    <canvas id="game" width="960" height="576" aria-label="Patty Team Game Canvas"></canvas>
+
+    <section id="hud" class="hud hidden" aria-live="polite">
+      <div>Burgers: <span id="hud-score">0</span></div>
+      <div>Health: <span id="hud-health">3</span></div>
+      <div>Time: <span id="hud-time">60</span>s</div>
+      <div>Runner: <span id="hud-runner">-</span></div>
+    </section>
+
+    <section id="game-over" class="overlay hidden" aria-live="assertive">
+      <h2 id="game-over-title">Shift Over</h2>
+      <p id="game-over-text"></p>
+      <button id="restart-btn" type="button" class="start-btn">Play Again</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
